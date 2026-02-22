@@ -1,0 +1,17 @@
+DATASET:
+  NAME: "CIFAR10_FewShot" # 这里要对应代码中定义的类名
+  ROOT: "/root/autodl-tmp/CLIP-LoRA-VBLL/data"
+
+DATALOADER:
+  TRAIN_X:
+    BATCH_SIZE: 32
+  TEST:
+    BATCH_SIZE: 100
+  NUM_WORKERS: 4
+
+INPUT:
+  SIZE: (224, 224) # CLIP 默认输入大小
+  INTERPOLATION: "bicubic"
+  PIXEL_MEAN: [0.48145466, 0.4578275, 0.40821073] # CLIP 专用均值
+  PIXEL_STD: [0.26862954, 0.26130258, 0.27577711] # CLIP 专用标准差
+  TRANSFORMS: ["random_resized_crop", "random_flip", "normalize"]
